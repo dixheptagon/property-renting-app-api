@@ -13,7 +13,7 @@ export const GetReviewsByPropertyIdController = async (
   try {
     const { property_uid } = req.params;
 
-    if (!property_uid) {
+    if (typeof property_uid !== 'string' || !property_uid) {
       throw new CustomError(
         HttpRes.status.BAD_REQUEST,
         HttpRes.message.BAD_REQUEST,

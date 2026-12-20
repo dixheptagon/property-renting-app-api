@@ -108,7 +108,7 @@ WHERE check_in_date = DATEADD(day, 1, GETDATE())
 ## Dependencies
 
 - **node-cron**: `^4.2.1` - For scheduling
-- **nodemailer**: `^7.0.6` - For email sending
+- **resend**: For email sending
 - **handlebars**: `^4.7.8` - For template rendering
 - **@prisma/client**: `^6.16.2` - For database queries
 

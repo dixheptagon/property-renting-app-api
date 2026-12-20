@@ -12,6 +12,14 @@ export const GetBookingController = async (
   try {
     const { orderId } = req.params;
 
+    if (typeof orderId !== 'string') {
+      throw new CustomError(
+        HttpRes.status.BAD_REQUEST,
+        HttpRes.message.BAD_REQUEST,
+        'Order ID is required',
+      );
+    }
+
     // Get user from verifyToken middleware
     const userUid = req.user?.uid;
 

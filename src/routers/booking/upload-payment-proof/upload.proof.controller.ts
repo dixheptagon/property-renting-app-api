@@ -14,7 +14,7 @@ export const UploadPaymentProofController = async (
     const { orderId } = req.params;
 
     // Validate orderId
-    if (!orderId) {
+    if (typeof orderId !== 'string' || !orderId) {
       throw new CustomError(
         HttpRes.status.BAD_REQUEST,
         HttpRes.message.BAD_REQUEST,

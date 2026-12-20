@@ -12,6 +12,15 @@ export const CreateReviewController = async (
 ) => {
   try {
     const { booking_uid } = req.params;
+
+    if (typeof booking_uid !== 'string' || !booking_uid) {
+      throw new CustomError(
+        HttpRes.status.BAD_REQUEST,
+        HttpRes.message.BAD_REQUEST,
+        'Booking UID is required',
+      );
+    }
+
     const { comment, rating } = await CreateReviewSchema.validate(req.body, {
       abortEarly: false,
     });

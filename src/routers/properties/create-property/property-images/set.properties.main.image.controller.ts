@@ -14,6 +14,14 @@ export const setPropertiesMainImageController = async (
     const { property_id, temp_group_id } = req.body;
 
     // Validate imageId
+    if (typeof imageId !== 'string') {
+      throw new CustomError(
+        HttpRes.status.BAD_REQUEST,
+        HttpRes.message.BAD_REQUEST,
+        'Invalid image ID',
+      );
+    }
+
     const id = parseInt(imageId, 10);
     if (isNaN(id)) {
       throw new CustomError(

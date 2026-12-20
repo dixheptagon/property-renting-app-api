@@ -19,7 +19,7 @@ This document contains the implementation of the Confirm Order by Tenant feature
 The feature uses the following dependencies:
 
 - `handlebars` for email template compilation
-- `nodemailer` for email sending
+- `resend` for email sending
 - Database access via Prisma client
 - Email templates located in `src/lib/template/`
 - Guest guidelines PDF attachment from `src/lib/template/assets/guest-guidelines.pdf`

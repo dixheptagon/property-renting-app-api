@@ -12,12 +12,17 @@
   },
   "scripts": {
     "dev": "nodemon",
-    "build": "tsc && cpx \"src/lib/template/**/*\" dist/lib/template",
+    "build": "prisma generate && tsc && node scripts/copy-templates.mjs",
     "start": "node dist/server.js",
     "test": "echo \"Error: no test specified\" && exit 1",
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "prisma generate",
     "seed": "ts-node prisma/seed.ts",
     "prepare": "husky install",
     "migrate:dev": "dotenv -e .env.development -- npx prisma migrate dev"
+  },
+  "engines": {
+    "node": ">=24.20.0 <25"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"
@@ -27,7 +32,6 @@
   "license": "ISC",
   "dependencies": {
     "@prisma/client": "^6.16.2",
-    "@types/jsonwebtoken": "^9.0.10",
     "bcrypt": "^6.0.0",
     "cloudinary": "^2.7.0",
     "cookie-parser": "^1.4.7",
@@ -40,7 +44,6 @@
     "midtrans-client": "^1.4.3",
     "multer": "^2.0.2",
     "node-cron": "^4.2.1",
-    "nodemailer": "^7.0.6",
     "resend": "^6.5.2",
     "uuid": "^13.0.0",
     "winston": "^3.17.0",
@@ -54,23 +57,21 @@
     "@types/cookie-parser": "^1.4.9",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/midtrans-client": "^1.4.0",
     "@types/multer": "^2.0.0",
     "@types/node": "^24.5.2",
     "@types/node-cron": "^3.0.11",
-    "@types/nodemailer": "^7.0.1",
     "@typescript-eslint/eslint-plugin": "^8.44.1",
     "@typescript-eslint/parser": "^8.44.1",
     "commitizen": "^4.3.1",
     "commitlint": "^19.8.1",
-    "cpx": "^1.5.0",
     "cz-conventional-changelog": "^3.3.0",
     "eslint": "^9.36.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.0",
     "nodemon": "^3.1.10",
     "prettier": "^3.6.2",
-    "prettier-plugin-tailwindcss": "^0.6.14",
     "prisma": "^6.16.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2"

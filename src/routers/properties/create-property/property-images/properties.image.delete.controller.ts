@@ -26,7 +26,12 @@ export const propertyImageDeleteController = async (
   res: Response,
   next: NextFunction,
 ) => {
-  const { imageId, temp_group_id } = req.params;
+  const imageId =
+    typeof req.params.imageId === 'string' ? req.params.imageId : undefined;
+  const temp_group_id =
+    typeof req.params.temp_group_id === 'string'
+      ? req.params.temp_group_id
+      : undefined;
 
   try {
     // Validate that either imageId or temp_group_id is provided

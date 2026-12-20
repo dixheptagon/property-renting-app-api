@@ -16,8 +16,6 @@ export interface Config {
   SUPABASE_DIRECT_URL: string;
   DOMAIN_URL: string;
   ACTIVATION_ACCOUNT_URL: string;
-  NODEMAILER_APP_EMAIL: string;
-  NODEMAILER_APP_PASSWORD: string;
   RESEND_API_KEY: string;
   RESEND_CLIENT_DOMAIN_APP: string;
   CLOUD_NAME: string;
@@ -44,12 +42,6 @@ const schema = Yup.object().shape({
   DOMAIN_URL: Yup.string().required('DOMAIN_URL is required'),
   ACTIVATION_ACCOUNT_URL: Yup.string().required(
     'ACTIVATION_ACCOUNT_URL is required',
-  ),
-  NODEMAILER_APP_EMAIL: Yup.string().required(
-    'NODEMAILER_APP_EMAIL is required',
-  ),
-  NODEMAILER_APP_PASSWORD: Yup.string().required(
-    'NODEMAILER_APP_PASSWORD is required',
   ),
   RESEND_API_KEY: Yup.string().required('RESEND_API_KEY is required'),
   RESEND_CLIENT_DOMAIN_APP: Yup.string().required(
