@@ -4,15 +4,149 @@
     "user_uid": "guest-1",
     "property_uid": "property-1-1",
     "rating": 4.5,
-    "comment": "Great stay! The room was clean and comfortable.",
-    "is_public": true
+    "comment": "Great stay! The house was spotless, the garden was lovely, and check-in was very smooth.",
+    "reply": "Thank you, John! We're glad you enjoyed the garden. You're welcome back anytime.",
+    "is_public": true,
+    "created_after_checkout_days": 1
   },
   {
     "booking_uid": "booking-2",
     "user_uid": "guest-2",
     "property_uid": "property-2-2",
     "rating": 5.0,
-    "comment": "Excellent experience. Highly recommend!",
-    "is_public": true
+    "comment": "Excellent experience. The apartment was exactly as pictured and the pool was a great bonus.",
+    "reply": "Thanks for the kind words, Jane! Hope to host you again soon.",
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-3",
+    "user_uid": "guest-3",
+    "property_uid": "property-3-1",
+    "rating": 4.5,
+    "comment": "Beautiful views and a very cozy villa. The fireplace made our trip extra special.",
+    "reply": null,
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-4",
+    "user_uid": "guest-4",
+    "property_uid": "property-4-1",
+    "rating": 4.0,
+    "comment": "Clean and comfortable private room. Good value for money and a quiet neighborhood.",
+    "reply": "Thanks, Emily! Glad the room worked well for your stay.",
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-5",
+    "user_uid": "guest-5",
+    "property_uid": "property-5-1",
+    "rating": 5.0,
+    "comment": "Wonderful hotel! Friendly staff, spacious suite, and a great breakfast.",
+    "reply": null,
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-6",
+    "user_uid": "guest-1",
+    "property_uid": "property-1-2",
+    "rating": 4.0,
+    "comment": "Modern apartment in a perfect location. The city view was amazing.",
+    "reply": "Thank you! We're happy you liked the view. See you next time!",
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-7",
+    "user_uid": "guest-2",
+    "property_uid": "property-2-1",
+    "rating": 4.5,
+    "comment": "Comfortable family house with plenty of space. Highly recommended for families.",
+    "reply": null,
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-8",
+    "user_uid": "guest-3",
+    "property_uid": "property-3-2",
+    "rating": 4.0,
+    "comment": "Nice modern room and easy access to Braga. Would stay again.",
+    "reply": null,
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-9",
+    "user_uid": "guest-4",
+    "property_uid": "property-4-2",
+    "rating": 5.0,
+    "comment": "Lovely studio with a peaceful courtyard. The host was very responsive.",
+    "reply": "Thanks so much, Emily! It was a pleasure hosting you.",
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-10",
+    "user_uid": "guest-5",
+    "property_uid": "property-5-2",
+    "rating": 4.5,
+    "comment": "Great location and very clean apartment. The gym was a nice extra.",
+    "reply": null,
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-11",
+    "user_uid": "guest-1",
+    "property_uid": "property-1-3",
+    "rating": 4.5,
+    "comment": "The villa was gorgeous and the pool was perfect for our family holiday.",
+    "reply": "Thank you, John! We'd love to welcome your family back anytime.",
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-12",
+    "user_uid": "guest-2",
+    "property_uid": "property-2-3",
+    "rating": 5.0,
+    "comment": "Elegant hotel with great service. The suite was spacious and very comfortable.",
+    "reply": null,
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-13",
+    "user_uid": "guest-3",
+    "property_uid": "property-3-3",
+    "rating": 3.5,
+    "comment": "Charming house with lovely wooden details, though the Wi-Fi was a little slow in the evening.",
+    "reply": null,
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-14",
+    "user_uid": "guest-4",
+    "property_uid": "property-4-3",
+    "rating": 4.5,
+    "comment": "Spacious home and a very welcoming host. Our kids loved the veranda.",
+    "reply": null,
+    "is_public": true,
+    "created_after_checkout_days": 1
+  },
+  {
+    "booking_uid": "booking-15",
+    "user_uid": "guest-5",
+    "property_uid": "property-5-3",
+    "rating": 5.0,
+    "comment": "Beautiful tropical villa! The private pool was the highlight of our trip.",
+    "reply": "Thank you, Michael! So glad you enjoyed the pool and pavilion.",
+    "is_public": true,
+    "created_after_checkout_days": 1
   }
 ]

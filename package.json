@@ -17,15 +17,16 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "typecheck": "tsc --noEmit",
     "prisma:generate": "prisma generate",
-    "seed": "ts-node prisma/seed.ts",
+    "seed": "node --env-file=.env prisma/seed.ts",
+    "seed:reset": "node --env-file=.env prisma/seed.ts --reset",
     "prepare": "husky install",
-    "migrate:dev": "dotenv -e .env.development -- npx prisma migrate dev"
+    "migrate:dev": "dotenv -e .env -- npx prisma migrate dev"
   },
   "engines": {
     "node": ">=24.20.0 <25"
   },
   "prisma": {
-    "seed": "ts-node prisma/seed.ts"
+    "seed": "node --env-file=.env prisma/seed.ts"
   },
   "keywords": [],
   "author": "",
@@ -80,5 +81,10 @@
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
     }
+  },
+  "allowScripts": {
+    "@firebase/util@1.15.4": true,
+    "@prisma/engines@6.19.3": true,
+    "bcrypt@6.0.0": true
   }
 }

@@ -5,8 +5,10 @@
     "password": "guest123",
     "first_name": "John",
     "last_name": "Doe",
+    "display_name": "john_doe",
     "role": "guest",
-    "is_verified": true
+    "is_verified": true,
+    "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&h=400&q=80"
   },
   {
     "uid": "guest-2",
@@ -14,8 +16,10 @@
     "password": "guest123",
     "first_name": "Jane",
     "last_name": "Smith",
+    "display_name": "jane_smith",
     "role": "guest",
-    "is_verified": true
+    "is_verified": true,
+    "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&h=400&q=80"
   },
   {
     "uid": "guest-3",
@@ -23,8 +27,10 @@
     "password": "guest123",
     "first_name": "Bob",
     "last_name": "Johnson",
+    "display_name": "bob_johnson",
     "role": "guest",
-    "is_verified": true
+    "is_verified": true,
+    "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&h=400&q=80"
   },
   {
     "uid": "guest-4",
@@ -32,8 +38,10 @@
     "password": "guest123",
     "first_name": "Emily",
     "last_name": "Davis",
+    "display_name": "emily_davis",
     "role": "guest",
-    "is_verified": true
+    "is_verified": true,
+    "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&h=400&q=80"
   },
   {
     "uid": "guest-5",
@@ -41,8 +49,10 @@
     "password": "guest123",
     "first_name": "Michael",
     "last_name": "Wilson",
+    "display_name": "michael_wilson",
     "role": "guest",
-    "is_verified": true
+    "is_verified": true,
+    "image": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&h=400&q=80"
   },
   {
     "uid": "tenant-1",
@@ -50,8 +60,10 @@
     "password": "tenant123",
     "first_name": "Alice",
     "last_name": "Brown",
+    "display_name": "alice_brown",
     "role": "tenant",
-    "is_verified": true
+    "is_verified": true,
+    "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&h=400&q=80"
   },
   {
     "uid": "tenant-2",
@@ -59,8 +71,10 @@
     "password": "tenant123",
     "first_name": "Charlie",
     "last_name": "Miller",
+    "display_name": "charlie_miller",
     "role": "tenant",
-    "is_verified": true
+    "is_verified": true,
+    "image": "https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=400&h=400&q=80"
   },
   {
     "uid": "tenant-3",
@@ -68,8 +82,10 @@
     "password": "tenant123",
     "first_name": "Diana",
     "last_name": "Garcia",
+    "display_name": "diana_garcia",
     "role": "tenant",
-    "is_verified": true
+    "is_verified": true,
+    "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&h=400&q=80"
   },
   {
     "uid": "tenant-4",
@@ -77,8 +93,10 @@
     "password": "tenant123",
     "first_name": "Eve",
     "last_name": "Lopez",
+    "display_name": "eve_lopez",
     "role": "tenant",
-    "is_verified": true
+    "is_verified": true,
+    "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&h=400&q=80"
   },
   {
     "uid": "tenant-5",
@@ -86,7 +104,9 @@
     "password": "tenant123",
     "first_name": "Frank",
     "last_name": "Rodriguez",
+    "display_name": "frank_rodriguez",
     "role": "tenant",
-    "is_verified": true
+    "is_verified": true,
+    "image": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=400&h=400&q=80"
   }
 ]

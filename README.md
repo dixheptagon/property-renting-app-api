@@ -26,7 +26,7 @@ This backend API handles the core logic for a property renting platform, includi
    ```
 
 2. **Set Up Environment Variables**:
-   - Copy `.env.example` to `.env` and fill in the required values (see Environment Variables section below).
+   - Copy `.env.example` to `.env.local` and fill in the required values (see Environment Variables section below).
 
 3. **Run Database Migrations**:
 

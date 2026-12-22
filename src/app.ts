@@ -35,7 +35,7 @@ app.use('/public', express.static('public'));
 // define root routes
 app.get('/', (req: Request, res: Response) => {
   res.status(200).json({
-    message: 'Welcome to the Express server!',
+    message: 'Welcome to Staysia API',
   });
 });
 

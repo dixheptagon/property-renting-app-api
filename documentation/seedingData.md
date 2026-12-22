@@ -1,149 +1,124 @@
 # Database Seeding Documentation
 
-This document explains the modular seeding setup for the Property Renting App API database using Prisma ORM and PostgreSQL.
+This document explains the demo seeding setup for the Property Renting App API database using Prisma ORM and PostgreSQL.
 
 ## Overview
 
-The seeding system is designed to populate the database with realistic test data for development and testing purposes. It uses JSON files stored in `prisma/seed-data/` to define the seed data, and a TypeScript script `prisma/seed.ts` to load and insert the data into the database.
+The seeding system populates the database with realistic demo data for development and presentations. Seed definitions live as JSON files in `prisma/seed-data/`, and `prisma/seed.ts` validates, resolves dates/prices, and writes the data.
 
 ## File Structure
 
 ```
 prisma/
-├── seed.ts                 # Main seeding script
+├── seed.ts                    # Main seeding script
 └── seed-data/
-    ├── user.json           # User data (guests and tenants)
-    ├── tenant_profile.json # Tenant profile data
-    ├── property.json       # Property data
-    ├── room.json           # Room data
-    ├── booking.json        # Booking data
-    ├── room_unavailability.json # Room unavailability data
-    ├── peak_season_rate.json    # Peak season rate data
-    ├── review.json         # Review data
-    └── wishlist.json       # Wishlist data
+    ├── user.json              # 10 users (5 guests, 5 tenants) with avatars
+    ├── tenant_profile.json    # Verified tenant profiles
+    ├── property.json          # 15 active properties
+    ├── property_image.json    # 75 active property images (5 per property)
+    ├── room.json              # 31 rooms (3 rooms for property-1-2, 2 for each other property)
+    ├── room_image.json        # 62 active room images (2 per room)
+    ├── booking.json           # 29 bookings across every booking status
+    ├── room_unavailability.json
+    ├── peak_season_rate.json
+    ├── review.json
+    ├── wishlist.json
+    └── assets/                # Optional local demo images (not used by the default seed)
 ```
 
-## Data Flow
+Property and room images use curated `images.unsplash.com` URLs, which are already allowed by the frontend's `next/image` configuration.
 
-1. **Users**: Created first. Passwords are hashed using bcrypt before insertion.
-2. **Tenant Profiles**: Created for tenant users, linked by `tenant_uid`.
-3. **Properties**: Created for tenants, linked by `tenant_uid`.
-4. **Rooms**: Created for properties, linked by `property_uid`.
-5. **Bookings**: Created for users, rooms, and properties, linked by respective UIDs.
-6. **Room Unavailabilities**: Created for properties and rooms.
-7. **Peak Season Rates**: Created for properties (and optionally rooms).
-8. **Reviews**: Created for bookings, users, and properties.
-9. **Wishlists**: Created for users and properties.
+## Demo Accounts
 
-## Seed Data Details
+| Role   | Email                     | Password    |
+| ------ | ------------------------- | ----------- |
+| Guest  | `john.doe@example.com`    | `guest123`  |
+| Tenant | `alice.brown@example.com` | `tenant123` |
 
-### Users (10 total)
+- All 5 guests (`guest-1` … `guest-5`) use password `guest123`.
+- All 5 tenants (`tenant-1` … `tenant-5`) use password `tenant123`.
+- Passwords are hashed with bcrypt (10 salt rounds) at seed time.
 
-- 5 Guests: Role `guest`, password `"guest123"` (hashed)
-- 5 Tenants: Role `tenant`, password `"tenant123"` (hashed)
-- All users have unique UIDs, emails, and basic profile information.
+Demo guest `guest-1` has bookings in every state (`pending_payment`, `processing`, `confirmed`, `completed` with review, `completed` awaiting review, and `cancelled`).
 
-### Tenant Profiles (5)
+## Seed Contents
 
-- One for each tenant user
-- Includes contact info, government ID details, address, and verification status.
+### Users & Tenant Profiles
 
-### Properties (15)
+- 5 guests and 5 tenants with display names, avatars, and verified emails.
+- 5 verified, unbanned tenant profiles with Indonesian contact details.
 
-- 3 properties per tenant
-- Various categories: house, apartment, villa, hotel, room
-- Realistic addresses in Indonesian cities
-- Base prices ranging from 80,000 to 320,000 IDR
+### Properties, Images & Rooms
 
-### Rooms (30)
+- 15 active properties (3 per tenant) across Jakarta, Surabaya, Bandung, Yogyakarta, and Medan, covering all 5 categories.
+- `amenities`, `rules`, `highlight`, and `custom_highlight` use the canonical keys expected by the frontend (for example `wifi`, `free_parking`, `no_smoking`, `large_bed`, `private_bathroom`).
+- `custom_amenities`, `custom_rules`, and `custom_highlight` are always arrays.
+- `Property.base_price` always matches the cheapest room price.
+- Some room types have `total_units > 1` so multi-unit availability and occupancy can be demonstrated.
+- Every property has 5 active images and every room has 2 active images. The main image has `is_main: true` and `order_index: 0`.
 
-- 2 rooms per property
-- Different room types with varying capacities and prices
-- Highlights and amenities defined
+### Bookings, Reviews & Availability
 
-### Bookings (2)
+- 29 bookings covering all statuses: 17 completed (15 reviewed + 2 awaiting review), 4 confirmed, 3 processing, 2 pending payment, 3 cancelled.
+- Dates are **relative to the moment the seed runs**:
+  - Completed bookings are in the past.
+  - Confirmed/processing/pending bookings are in the future (one confirmed booking is currently staying for occupancy demos).
+  - Pending payment deadlines are set 48 hours ahead so the auto-cancel cron job does not cancel them immediately.
+  - No confirmed/processing booking checks in "tomorrow", avoiding demo reminder emails.
+- Booking `total_price` is calculated from the room's nightly rate and any applicable peak-season rate (percentage or nominal).
+- Paid statuses (`processing`, `confirmed`, `completed`) receive `payment_method`, `payment_proof`, `transaction_id`, and `paid_at`; unpaid/cancelled rows keep those fields null.
+- 6 peak-season rates (current/future windows, percentage and nominal, property-level and room-level).
+- 5 future room unavailability blocks that do not overlap active bookings.
+- 15 reviews (one per reviewed completed booking) with several tenant replies; stored `Property.rating_avg` and `Property.rating_count` are recalculated from public reviews after seeding.
+- 15 wishlists across all guests.
 
-- Completed bookings by guest users
-- Different rooms and properties
-- Past dates with payment details
+## Validation
 
-### Room Unavailabilities (1)
+Before writing anything, `seed.ts` validates:
 
-- One unavailability entry for maintenance
-
-### Peak Season Rates (1)
-
-- One peak season rate for holiday period (20% increase)
-
-### Reviews (2)
-
-- One review per booking
-- Ratings and comments
-
-### Wishlists (3)
-
-- Sample wishlists for guests
+- Required fields and enum values.
+- Unique UIDs, emails, display names, and wishlist pairs.
+- Cross-references between users, tenant profiles, properties, rooms, images, bookings, reviews, rates, and unavailabilities.
+- That each property's `base_price` equals its cheapest room price.
+- That each property/room has exactly one main image at `order_index: 0`.
+- That booking dates are ordered, rooms belong to their booking property, and reviews match completed bookings.
+- That active bookings do not exceed room `total_units` and unavailabilities do not overlap active bookings.
+- That peak-season date ranges on the same property do not overlap.
 
 ## Running the Seeder
 
-To run the seeding script:
+Ensure `.env` contains valid `DATABASE_URL` and `SUPABASE_DIRECT_URL` values.
 
 ```bash
+# Upsert seeded records (safe to run repeatedly; preserves non-seed data)
+npm run seed
+
+# Or via Prisma CLI
 npx prisma db seed
 ```
 
-This command executes `prisma/seed.ts` using the configuration in `package.json`.
+### Clean demo reset (opt-in)
 
-## Configuration
+To wipe all application tables and reseed from scratch with fresh IDs and relative dates:
 
-Ensure your `package.json` has the following in the `"prisma"` section:
-
-```json
-{
-  "prisma": {
-    "seed": "npx ts-node prisma/seed.ts"
-  }
-}
+```bash
+npm run seed:reset
 ```
 
-## Dependencies
+`--reset` truncates `User`, `TenantProfile`, `Property`, `Room`, `Booking`, `Review`, `Wishlist`, and related tables with `RESTART IDENTITY CASCADE`.
 
-The seeding script requires:
+> **Warning:** `--reset` deletes all existing application data, including non-seed records. It refuses to run when `NODE_ENV=production`. Use it only against a dedicated demo/development database.
 
-- `@prisma/client`
-- `bcrypt` (for password hashing)
-- `fs` (Node.js built-in for file reading)
+## Re-run Behavior
 
-## Error Handling
-
-The seeding script includes:
-
-- Try-catch blocks for error handling
-- Console logging for created records
-- Proper disconnection of Prisma client in `finally` block
-- Process exit on errors
-
-## Modularity
-
-The seeding is modular:
-
-- Each entity is seeded in a separate section
-- Maps are used to store created IDs for linking
-- JSON files can be easily modified to add more data
-- UIDs are used for cross-references instead of IDs
-
-## Testing
-
-After seeding, you can verify the data:
-
-- Check console output for created record IDs
-- Query the database using Prisma Studio: `npx prisma studio`
-- Use the API endpoints to retrieve seeded data
+- **Default (`npm run seed`)**: upserts users, tenant profiles, properties, rooms, bookings, and wishlists; replaces images, peak-season rates, unavailabilities, and reviews attached to seeded properties/rooms/bookings. Non-seed records are preserved.
+- **Reset (`npm run seed:reset`)**: truncates application tables inside a transaction, resets sequences, then inserts everything fresh.
 
 ## Notes
 
-- All monetary values are in IDR (Indonesian Rupiah)
-- Dates are in ISO format
-- Passwords are hashed with bcrypt (salt rounds: 10)
-- Relational integrity is maintained through proper ordering and ID mapping
-- The script is idempotent but designed for initial seeding; running multiple times may create duplicates
+- Node.js 24 runs `prisma/seed.ts` directly via native TypeScript stripping; no `ts-node` is required.
+- The seed client automatically adds `pgbouncer=true` to its `DATABASE_URL` connection, which avoids prepared-statement errors through Supabase's transaction pooler.
+- All monetary values are in IDR.
+- Relative dates are anchored to today's date in Asia/Jakarta (UTC+7); date-only columns are stored at UTC midnight.
+- Image and payment proof URLs require internet access during demos.
+- The optional `prisma/seed-data/assets/` AVIF files are not referenced by the default seed.
