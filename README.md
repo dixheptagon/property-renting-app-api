@@ -90,6 +90,67 @@ This project uses Prisma as the ORM with PostgreSQL.
   npx prisma studio
   ```
 
+## Docker
+
+The API can be built and run as a self-contained Docker image using `Dockerfile` and `compose.yaml`.
+
+### Prerequisites
+
+- Docker Desktop (or Docker Engine + Compose v2)
+- A `.env` file in the project root (copy from `.env.example` and fill in the required values)
+
+### Build and run
+
+```bash
+# Build the image
+npm run docker:build
+
+# Build and start the API in the background
+npm run docker:up
+
+# Follow API logs
+npm run docker:logs
+
+# Stop and remove containers
+npm run docker:down
+```
+
+The container listens on the `PORT` from `.env` (currently `8000` in local `.env`; default `2000`). Compose maps that port from host to container and includes a healthcheck against `GET /`.
+
+### Database migrations inside Docker
+
+- When `RUN_MIGRATIONS=true`, the entrypoint runs `prisma migrate deploy` before starting the server.
+- `compose.yaml` defaults `RUN_MIGRATIONS` to `true`; disable it with `RUN_MIGRATIONS=false` in `.env` or the shell.
+- One-off Prisma commands always disable the startup migration to avoid duplicate runs:
+
+```bash
+# Apply existing migrations (prisma migrate deploy)
+npm run docker:prisma:migrate
+
+# Check migration status
+npm run docker:prisma:status
+
+# Create and apply a new development migration (writes back to ./prisma)
+npm run docker:prisma:migrate:dev -- --name add_some_field
+
+# Generate / validate the Prisma client and schema
+npm run docker:prisma:generate
+npm run docker:prisma:validate
+
+# Seed demo data inside the container
+npm run docker:seed
+```
+
+> **Note:** `prisma migrate dev` requires permission to create a shadow database. If your Supabase database user cannot create databases, run development migrations against a local Postgres instance or configure a `shadowDatabaseUrl`.
+
+### Image details
+
+- Multi-stage build based on `node:24.20.0-bookworm-slim` (matches `.nvmrc`).
+- Runtime image contains only production dependencies, compiled `dist/`, Prisma schema/migrations, and email templates copied during the build.
+- Runs as the non-root `node` user.
+- `.env` files, `node_modules`, `dist`, logs, and git metadata are excluded via `.dockerignore`.
+- `DATABASE_URL` connections automatically add `pgbouncer=true` when missing, for reliable connections through Supabase's transaction pooler.
+
 ## Cron Job Documentation
 
 Scheduled background tasks are implemented using `node-cron` and are registered when the application starts. These tasks include:
@@ -112,4 +173,4 @@ The jobs run in the API process. Keep this in mind when running more than one AP
 
 ## Deployment
 
-The application is configured for deployment on Railway. Ensure all environment variables are set in your Railway project settings. The build command runs `prisma generate` before compiling TypeScript so the generated Prisma client is always available.
+The application is configured for deployment on Railway using the `Dockerfile` (`railway.toml` uses the `DOCKERFILE` builder). Ensure all environment variables are set in your Railway project settings. The image build runs `prisma generate` before compiling TypeScript so the generated Prisma client is always available. Set `RUN_MIGRATIONS=true` if you want the container to apply pending migrations on startup.

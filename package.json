@@ -17,16 +17,26 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "typecheck": "tsc --noEmit",
     "prisma:generate": "prisma generate",
-    "seed": "node --env-file=.env prisma/seed.ts",
-    "seed:reset": "node --env-file=.env prisma/seed.ts --reset",
+    "seed": "node prisma/seed.ts",
+    "seed:reset": "node prisma/seed.ts --reset",
     "prepare": "husky install",
-    "migrate:dev": "dotenv -e .env -- npx prisma migrate dev"
+    "migrate:dev": "dotenv -e .env -- npx prisma migrate dev",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f api",
+    "docker:prisma:generate": "docker compose run --rm --no-deps -e RUN_MIGRATIONS=false api npx prisma generate",
+    "docker:prisma:validate": "docker compose run --rm --no-deps -e RUN_MIGRATIONS=false api npx prisma validate",
+    "docker:prisma:status": "docker compose run --rm -e RUN_MIGRATIONS=false api npx prisma migrate status",
+    "docker:prisma:migrate": "docker compose run --rm -e RUN_MIGRATIONS=false api npx prisma migrate deploy",
+    "docker:prisma:migrate:dev": "docker compose run --rm -e RUN_MIGRATIONS=false -v ./prisma:/app/prisma api npx prisma migrate dev",
+    "docker:seed": "docker compose run --rm -e RUN_MIGRATIONS=false api npm run seed"
   },
   "engines": {
     "node": ">=24.20.0 <25"
   },
   "prisma": {
-    "seed": "node --env-file=.env prisma/seed.ts"
+    "seed": "node prisma/seed.ts"
   },
   "keywords": [],
   "author": "",
@@ -45,6 +55,7 @@
     "midtrans-client": "^1.4.3",
     "multer": "^2.0.2",
     "node-cron": "^4.2.1",
+    "prisma": "^6.16.2",
     "resend": "^6.5.2",
     "uuid": "^13.0.0",
     "winston": "^3.17.0",
@@ -73,7 +84,6 @@
     "lint-staged": "^16.2.0",
     "nodemon": "^3.1.10",
     "prettier": "^3.6.2",
-    "prisma": "^6.16.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
   },

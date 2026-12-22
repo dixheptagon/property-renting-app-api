@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules
+dist
+logs
+*.log
+npm-debug.log*
+
+# Environment files (secrets are injected at runtime)
+.env
+.env.*
+!.env.example
+
+# Git, editors, and tooling
+.git
+.gitignore
+.husky
+.agents
+.vscode
+.github
+commitlint.config.cjs
+skills-lock.json
+
+# Docs and unused local assets
+*.md
+documentation
+prisma/seed-data/assets
+
+# Docker files are not needed inside the build context
+Dockerfile
+.dockerignore
+compose.yaml
